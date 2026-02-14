@@ -5,4 +5,4 @@ pub const CAPACITY: usize = 16;
 
 // 默认 Merkle 输入文件路径（可在调用时传参覆盖）
 pub const MERKLE_SOME_FILE: &str =
-    "/opt/project/1-Sender/merkle/merkle_some_data.bin";
+    "/opt/merkle-caller-bundle/caller/artifacts/merkle_some_data.bin";
