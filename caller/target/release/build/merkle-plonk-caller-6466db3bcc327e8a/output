@@ -1,0 +1,12 @@
+cargo:rustc-link-search=native=../libs
+cargo:rustc-link-lib=static=merkle_plonk
+cargo:rerun-if-env-changed=MERKLE_PLONK_STATICLIB_DIR
+cargo:rerun-if-changed=../libs/libmerkle_plonk.a
+cargo:rustc-link-search=native=../libs
+cargo:rustc-link-lib=static=merkle
+cargo:rerun-if-env-changed=MERKLE_STATICLIB_DIR
+cargo:rerun-if-changed=../libs/libmerkle.a
+cargo:rustc-link-search=native=../libs
+cargo:rustc-link-lib=static=receiver_plonk
+cargo:rerun-if-env-changed=RECEIVER_PLONK_STATICLIB_DIR
+cargo:rerun-if-changed=../libs/libreceiver_plonk.a
