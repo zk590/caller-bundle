@@ -186,3 +186,39 @@ cd /opt/project/5-zkMIPS/fibonacci_add/host && cargo run --release -- --system p
 
 
 cd /opt/project/2-Receiver/zkMIPS/Plonk/host && cargo run -- --algorithm fibonacci-add
+
+
+
+
+可以按下面顺序执行（`/opt/merkle-caller-bundle`）：
+
+1) 进入项目并加载环境变量
+```bash
+cd /opt/merkle-caller-bundle
+set -a
+source .env
+set +a
+```
+
+2) 生成 Merkle 输入数据（字符串列表 -> 哈希 -> 入树 -> 产出证明输入）
+```bash
+cd caller
+cargo run --release --bin merkle_some_prepare -- --List '["alpha","beta","gamma"]'
+```
+
+3) 生成 PLONK 证明
+```bash
+cargo run --release --bin merkle_plonk_process
+```
+
+4) 验证 PLONK 证明
+```bash
+cargo run --release --bin plonk_verify
+```
+
+可选（只跑本轮数据，避免历史证明混入）：
+```bash
+rm -f caller/proofs/plonk_proof_*.bin caller/proofs/plonk_publicinputs_*.bin caller/proofs/verification_result.bin
+```
+
+如果你要，我可以再给你一版“一键脚本命令”（单条 `bash -c` 直接跑完三步）。
